@@ -6,7 +6,7 @@ This repository extends the existing board with an **AI-powered issue collector*
 
 On top of that, tasks can carry **image attachments** (file upload with automatic compression, preview, image viewer and download), and contacts and the own account can have a **profile photo**.
 
-**Live demo:** [join.christopher-braun-dev.de](https://join.christopher-braun-dev.de) (currently v2.0, v3.0 will follow after the project review)
+**Live demo:** [join.christopher-braun-dev.de](https://join.christopher-braun-dev.de)
 
 > **Status:** complete. Base Kanban board, stakeholder landing page, and the full email/AI pipeline (n8n workflow, Triage column, daily throttling, error handling, status-change notifications) are all implemented and tested end to end.
 
