@@ -4,11 +4,11 @@ Join is a vanilla JavaScript/HTML/CSS Kanban board (login, board with drag & dro
 
 This repository extends the existing board with an **AI-powered issue collector**: stakeholders submit feature requests and bug reports by email, an n8n workflow analyzes the email content with Google Gemini, classifies and prioritizes it, and creates the ticket automatically in a dedicated "Triage" column on the board — with a clear, demoable AI logic end to end.
 
-On top of that, tasks can carry **image attachments** (file upload with automatic compression, preview, image viewer and download), and contacts and the own account can have a **profile photo**.
+On top of that, tasks can carry **image attachments** (file upload with automatic compression, preview, image viewer and download), and users can add a **profile photo** to their contacts and their own account.
 
 **Live demo:** [join.christopher-braun-dev.de](https://join.christopher-braun-dev.de)
 
-> **Status:** complete. Base Kanban board, stakeholder landing page, and the full email/AI pipeline (n8n workflow, Triage column, daily throttling, error handling, status-change notifications) are all implemented and tested end to end.
+> **Status:** complete. Base Kanban board, stakeholder landing page, the full email/AI pipeline (n8n workflow, Triage column, daily throttling, error handling, status-change notifications) and the image upload are all implemented and tested end to end.
 
 ## Screenshots
 
