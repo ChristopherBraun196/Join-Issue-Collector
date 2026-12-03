@@ -1,4 +1,4 @@
-import { capitalize, getDisplayName } from "../utils/format.js";
+import { capitalize, getDisplayName, escapeHtml } from "../utils/format.js";
 import { getAvatarContent } from "../utils/avatar.js";
 
 /**
@@ -21,16 +21,16 @@ export function getDialogBoardEditTemplate(element, priorityButtons, assignedHTM
             <div class="task-edit__column task-edit__column--left">
                 <div class="task-edit__field">
                     <label class="task-edit__label" for="edit-title">Title<span class="task-form__required">*</span></label>
-                    <input type="text" class="task-edit__input task-edit__input--title" id="edit-title" value="${element.title}" required data-error-msg="Please enter a title" />
+                    <input type="text" class="task-edit__input task-edit__input--title" id="edit-title" value="${escapeHtml(element.title)}" required data-error-msg="Please enter a title" />
                     <span class="task-form__error"></span>
                 </div>
                 <div class="task-edit__field">
                     <label class="task-edit__label" for="edit-description">Description</label>
-                    <textarea class="task-edit__input task-edit__input--description" id="edit-description">${element.description}</textarea>
+                    <textarea class="task-edit__input task-edit__input--description" id="edit-description">${escapeHtml(element.description)}</textarea>
                 </div>
                 <div class="task-edit__field">
                     <label class="task-edit__label" for="edit-due-date">Due date<span class="task-form__required">*</span></label>
-                    <input type="date" class="task-edit__input task-edit__input--due-date" id="edit-due-date" value="${element.dueDate}" required data-error-msg="Please pick a due date" />
+                    <input type="date" class="task-edit__input task-edit__input--due-date" id="edit-due-date" value="${escapeHtml(element.dueDate)}" required data-error-msg="Please pick a due date" />
                     <span class="task-form__error"></span>
                 </div>
                 <div class="task-edit__field">
@@ -41,7 +41,7 @@ export function getDialogBoardEditTemplate(element, priorityButtons, assignedHTM
                     <p class="task-edit__label">Category<span class="task-form__required">*</span></p>
                     <div class="dropdown dropdown--category task-edit__category">
                         <button type="button" class="dropdown__trigger" data-action="toggle-edit-category">
-                            <span class="task-edit__category-label">${element.category}</span>
+                            <span class="task-edit__category-label">${escapeHtml(element.category)}</span>
                             <img src="./assets/icons/arrow_drop_down.svg" class="dropdown__arrow" alt="">
                         </button>
                         <div class="dropdown__menu">
@@ -144,9 +144,9 @@ export function getPriorityButtonTemplate(priority, currentPriority) {
 export function getContactOptionTemplate(id, contact, checked) {
   return `
     <div class="dropdown__option" data-action="toggle-edit-contact" data-id="${id}">
-      <span class="task-edit__option-avatar" style="background:${contact.avatarColor}">${getAvatarContent(contact)}</span>
-      <span class="dropdown__label">${getDisplayName({ id, name: contact.name })}</span>
-      <input type="checkbox" value="${id}" ${checked} style="margin-left:auto" aria-label="Assign ${contact.name}" />
+      <span class="task-edit__option-avatar" style="background:${escapeHtml(contact.avatarColor)}">${getAvatarContent(contact)}</span>
+      <span class="dropdown__label">${escapeHtml(getDisplayName({ id, name: contact.name }))}</span>
+      <input type="checkbox" value="${id}" ${checked} style="margin-left:auto" aria-label="Assign ${escapeHtml(contact.name)}" />
     </div>`;
 }
 
@@ -156,7 +156,7 @@ export function getContactOptionTemplate(id, contact, checked) {
  * @returns {string} HTML string of the contact badge
  */
 export function getContactBadgeTemplate(contact) {
-  return `<div class="task-edit__badge" style="background:${contact.avatarColor}">${getAvatarContent(contact)}</div>`;
+  return `<div class="task-edit__badge" style="background:${escapeHtml(contact.avatarColor)}">${getAvatarContent(contact)}</div>`;
 }
 
 /**
@@ -190,7 +190,7 @@ export function getAssignedContactsEditTemplate(optionsHTML, badgesHTML) {
 export function getSubtaskEditItemTemplate(subtask, taskId, index) {
   return `
     <li class="task-edit__subtask" data-task-id="${taskId}" data-index="${index}">
-      <span class="subtask__text" data-action="edit-subtask-edit">${subtask.title}</span>
+      <span class="subtask__text" data-action="edit-subtask-edit">${escapeHtml(subtask.title)}</span>
       <div class="subtask__item-actions">
         <button class="subtask__btn" type="button" data-action="edit-subtask-edit" aria-label="Edit subtask">
           <img class="subtask__btn-icon" src="./assets/icons/edit.svg" alt="">
@@ -211,7 +211,7 @@ export function getSubtaskEditItemTemplate(subtask, taskId, index) {
  */
 export function getSubtaskEditingStateTemplate(currentText) {
   return `
-    <input class="subtask__edit-input" type="text" value="${currentText}">
+    <input class="subtask__edit-input" type="text" value="${escapeHtml(currentText)}">
     <div class="subtask__item-actions">
       <button class="subtask__btn" type="button" data-action="remove-subtask-edit" aria-label="Delete subtask">
         <img class="subtask__btn-icon" src="./assets/icons/delete.svg" alt="">

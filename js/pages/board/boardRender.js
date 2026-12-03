@@ -1,5 +1,6 @@
 import { loadData } from "../../services/database.js";
 import { getAvatarContent } from "../../utils/avatar.js";
+import { escapeHtml } from "../../utils/format.js";
 import { getToDoTemplate } from "../../templates/boardTemplates.js";
 import { tasks, COLUMNS } from "./boardData.js";
 import { showMessage, hideMessage } from "../../components/toast.js";
@@ -259,7 +260,7 @@ export async function getAssignedToAvatars(allMembersOfThisTask) {
 async function getMemberAvatar(id) {
   const member = await loadData("/contacts/" + id);
   if (!member) return "";
-  const htmlTemplate = `<div class="task-card__avatar" style="background:${member["avatarColor"]}">${getAvatarContent(member)}</div>`;
+  const htmlTemplate = `<div class="task-card__avatar" style="background:${escapeHtml(member["avatarColor"])}">${getAvatarContent(member)}</div>`;
 
   return htmlTemplate;
 }

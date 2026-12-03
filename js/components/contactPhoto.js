@@ -1,6 +1,7 @@
 import { validateImageFile, compressImage } from "../utils/imageFiles.js";
 import { AVATAR_DIMENSION } from "../utils/constants.js";
 import { showMessage } from "./toast.js";
+import { escapeHtml } from "../utils/format.js";
 
 /**
  * Photo of the contact in the dialog as a data URL, or null if there is none.
@@ -15,7 +16,7 @@ function renderDialogPhoto() {
   const avatar = document.querySelector(".contact-dialog__avatar--initials");
   const showAvatar = Boolean(dialogPhoto || avatar.dataset.initials);
   avatar.innerHTML = dialogPhoto
-    ? `<img class="avatar-photo" src="${dialogPhoto}" alt="">`
+    ? `<img class="avatar-photo" src="${escapeHtml(dialogPhoto)}" alt="">`
     : avatar.dataset.initials || "";
   avatar.classList.toggle("contact-dialog__avatar--hidden", !showAvatar);
   document

@@ -81,3 +81,17 @@ export function formatPhone(phone) {
 export function getDisplayName(contact) {
   return contact.id === window.currentUser?.id ? `${contact.name} (You)` : contact.name;
 }
+
+/**
+ * Escapes HTML special characters so user text is shown as text and never run as code.
+ * @param {string} text - The text to escape
+ * @returns {string} The escaped text
+ */
+export function escapeHtml(text) {
+  return String(text ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}

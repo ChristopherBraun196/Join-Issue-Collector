@@ -1,5 +1,6 @@
 import { init as initLayout } from "../../components/layout.js";
 import { getAvatarContent } from "../../utils/avatar.js";
+import { escapeHtml } from "../../utils/format.js";
 import { loadData } from "../../services/database.js";
 import { currentUserReady } from "../../services/authGuard.js";
 import { getContactItemTemplate, getContactDetailTemplate } from "../../templates/contactTemplates.js";
@@ -80,7 +81,7 @@ function createLetterDivider(letter) {
   const divider = document.createElement("div");
   divider.className = "contacts__divider";
   divider.innerHTML = `
-    <span class="contacts__letter">${letter}</span>
+    <span class="contacts__letter">${escapeHtml(letter)}</span>
     <hr class="contacts__divider-line">
   `;
   return divider;
