@@ -1,4 +1,4 @@
-import { getDisplayName } from "../utils/format.js";
+import { getDisplayName, escapeHtml } from "../utils/format.js";
 
 /**
  * Returns the HTML template for the add task dialog.
@@ -138,9 +138,9 @@ export function getAddTaskDialogTemplate(status) {
 export function getAssignOptionTemplate(contact, initials) {
   return `
     <div class="dropdown__option" data-action="toggle-contact" data-id="${contact.id}">
-      <div class="dropdown__avatar" style="background:${contact.color}">${initials}</div>
-        <span class="dropdown__label">${getDisplayName(contact)}</span>
-      <input type="checkbox" aria-label="Assign ${contact.name}">
+      <div class="dropdown__avatar" style="background:${escapeHtml(contact.color)}">${initials}</div>
+        <span class="dropdown__label">${escapeHtml(getDisplayName(contact))}</span>
+      <input type="checkbox" aria-label="Assign ${escapeHtml(contact.name)}">
     </div>
   `;
 }
@@ -152,7 +152,7 @@ export function getAssignOptionTemplate(contact, initials) {
  */
 export function getSubtaskItemTemplate(text) {
   return `
-    <span class="subtask__text" data-action="edit-subtask">${text}</span>
+    <span class="subtask__text" data-action="edit-subtask">${escapeHtml(text)}</span>
     <div class="subtask__item-actions">
       <button class="subtask__btn" data-action="edit-subtask" type="button">
         <img class="subtask__btn-icon" src="./assets/icons/edit.svg" alt="Edit">
@@ -174,13 +174,13 @@ export function getSubtaskItemTemplate(text) {
 export function getAttachmentItemTemplate(attachment, index) {
   return `
     <li class="attachments__item">
-      <button class="attachments__open" type="button" data-action="open-edit-viewer" data-index="${index}" aria-label="Open ${attachment.name}">
-        <img class="attachments__thumb" src="${attachment.base64}" alt="">
+      <button class="attachments__open" type="button" data-action="open-edit-viewer" data-index="${index}" aria-label="Open ${escapeHtml(attachment.name)}">
+        <img class="attachments__thumb" src="${escapeHtml(attachment.base64)}" alt="">
       </button>
-      <button class="attachments__remove" type="button" data-action="remove-attachment" data-index="${index}" aria-label="Remove ${attachment.name}">
+      <button class="attachments__remove" type="button" data-action="remove-attachment" data-index="${index}" aria-label="Remove ${escapeHtml(attachment.name)}">
         <img class="attachments__remove-icon" src="./assets/icons/delete.svg" alt="">
       </button>
-      <span class="attachments__name">${attachment.name}</span>
+      <span class="attachments__name">${escapeHtml(attachment.name)}</span>
     </li>
   `;
 }

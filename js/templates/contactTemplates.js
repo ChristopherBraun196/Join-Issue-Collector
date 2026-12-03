@@ -1,4 +1,4 @@
-import { formatPhone } from "../utils/format.js";
+import { formatPhone, escapeHtml } from "../utils/format.js";
 
 /**
  * Returns the HTML template for a contact list item.
@@ -9,12 +9,12 @@ import { formatPhone } from "../utils/format.js";
  */
 export function getContactItemTemplate(contact, initials, color) {
   return `
-    <span class="contacts__avatar" style="background-color: ${color};">
+    <span class="contacts__avatar" style="background-color: ${escapeHtml(color)};">
       ${initials}
     </span>
     <span class="contacts__info">
-      <span class="contacts__name">${contact.name}</span>
-      <span class="contacts__email">${contact.email}</span>
+      <span class="contacts__name">${escapeHtml(contact.name)}</span>
+      <span class="contacts__email">${escapeHtml(contact.email)}</span>
     </span>
   `;
 }
@@ -29,11 +29,11 @@ export function getContactItemTemplate(contact, initials, color) {
 export function getContactDetailTemplate(contact, initials, color) {
   return `
     <div class="contacts__detail-header">
-      <div class="contacts__detail-avatar" style="background-color: ${color};">
+      <div class="contacts__detail-avatar" style="background-color: ${escapeHtml(color)};">
         ${initials}
       </div>
       <div class="contacts__detail-name-actions">
-        <h2 class="contacts__detail-name">${contact.name}</h2>
+        <h2 class="contacts__detail-name">${escapeHtml(contact.name)}</h2>
         <div class="contacts__detail-actions">
           <button data-action="edit" data-id="${contact.id}" class="contacts__action-btn">
             <img src="./assets/icons/edit.svg" alt="Edit" class="contacts__action-icon"> Edit
@@ -49,12 +49,12 @@ export function getContactDetailTemplate(contact, initials, color) {
 
     <div class="contacts__detail-info">
       <p class="contacts__info-title">Email</p>
-      <a class="contacts__info-email" href="mailto:${contact.email}">${contact.email}</a>
+      <a class="contacts__info-email" href="mailto:${escapeHtml(contact.email)}">${escapeHtml(contact.email)}</a>
     </div>
 
     <div class="contacts__detail-info">
       <p class="contacts__info-title">Phone</p>
-      <p class="contacts__info-value">${contact.phone ? formatPhone(contact.phone) : "–"}</p>
+      <p class="contacts__info-value">${contact.phone ? escapeHtml(formatPhone(contact.phone)) : "–"}</p>
     </div>
 
     <button class="contacts__more" data-action="toggle-menu" aria-label="More options" aria-expanded="false">

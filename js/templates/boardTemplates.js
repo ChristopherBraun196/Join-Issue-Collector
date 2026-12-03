@@ -1,4 +1,4 @@
-import { formatDate, capitalize } from "../utils/format.js";
+import { formatDate, capitalize, escapeHtml } from "../utils/format.js";
 import { getAvatarContent } from "../utils/avatar.js";
 import { getAssignedToAvatars } from "../pages/board/boardRender.js";
 
@@ -16,15 +16,15 @@ export async function getToDoTemplate(element, solvedSubtasks, totalSubtasks, vi
 <div class="task-card" draggable="true" data-action="open-task" data-id="${element["id"]}">
 
   <div class="task-card__topbar">
-    <span class="category-badge" style="background-color:${element["categoryLabelColor"]}">${element["category"]}</span>
+    <span class="category-badge" style="background-color:${escapeHtml(element["categoryLabelColor"])}">${escapeHtml(element["category"])}</span>
    <button class="task-card__move-btn" data-action="toggle-move" data-id="${element["id"]}" data-status="${element["status"]}" title="Move to" aria-label="Move task">
       <img src="./assets/icons/move-task.svg" alt="" />
     </button>
   </div>
 
-  <h3 class="task-card__title">${element["title"]}</h3>
+  <h3 class="task-card__title">${escapeHtml(element["title"])}</h3>
 
-  <p class="task-card__description">${element["description"]}</p>
+  <p class="task-card__description">${escapeHtml(element["description"])}</p>
 
   <div class="task-card__progress ${visibility}" title="${solvedSubtasks} of ${totalSubtasks} subtasks done">
     <div class="task-card__progress-bar">
@@ -55,22 +55,22 @@ export function getDialogBoardTemplate(element, assignedContacts, subtasks, matc
     <header class="task-dialog__header">
         <div class="task-dialog__top">
             <div class="task-dialog__badges">
-                <span class="category-badge" style="background-color:${element["categoryLabelColor"]}">${element["category"]}</span>
+                <span class="category-badge" style="background-color:${escapeHtml(element["categoryLabelColor"])}">${escapeHtml(element["category"])}</span>
                 ${element.isAiGenerated ? '<span class="task-dialog__ai-badge"><img src="./assets/icons/wand_stars.svg" alt=""> Ai-generated</span>' : ""}
             </div>
             <button class="task-dialog__close" data-action="close-task" data-id="${element.id}" aria-label="Close"><img class="task-dialog__close-icon" src="./assets/icons/close.svg" alt=""></button>
         </div>
-        <h2 class="task-dialog__title">${element.title}</h2>
+        <h2 class="task-dialog__title">${escapeHtml(element.title)}</h2>
     </header>
     <main class="task-dialog__body">
-        <p class="task-dialog__description">${element.description}</p>
+        <p class="task-dialog__description">${escapeHtml(element.description)}</p>
         <div class="task-dialog__row">
             <span class="task-dialog__row-label">Source:</span>
             ${getSourceBadgeTemplate(element)}
         </div>
         <div class="task-dialog__row">
             <span class="task-dialog__row-label">Creator:</span>
-            <span class="task-dialog__row-value">${element.creatorName || element.creator || "Unknown"}</span>
+            <span class="task-dialog__row-value">${escapeHtml(element.creatorName || element.creator || "Unknown")}</span>
             ${getCreatorLinkTemplate(element, matchedCreator)}
         </div>
         <div class="task-dialog__row">
@@ -130,7 +130,7 @@ function getSourceBadgeTemplate(element) {
  */
 function getCreatorLinkTemplate(element, matchedCreator) {
   if (element.creatorType === "external") {
-    return `<a href="mailto:${element.creatorEmail || ""}" class="task-dialog__creator-link"><img src="./assets/icons/attach_email.svg" alt=""> E-mail</a>`;
+    return `<a href="mailto:${escapeHtml(element.creatorEmail)}" class="task-dialog__creator-link"><img src="./assets/icons/attach_email.svg" alt=""> E-mail</a>`;
   }
   if (!matchedCreator) return "";
   return `<a href="./contacts.html?id=${matchedCreator.id}" class="task-dialog__creator-link"><img src="./assets/icons/member.svg" alt=""> Profile</a>`;
@@ -143,7 +143,7 @@ function getCreatorLinkTemplate(element, matchedCreator) {
  */
 function getAssignedContactTemplate(contact) {
   return `
-    <span class="task-dialog__avatar" style="background-color:${contact.avatarColor}" title="${contact.name}" role="img" aria-label="${contact.name}">${getAvatarContent(contact)}</span>
+    <span class="task-dialog__avatar" style="background-color:${escapeHtml(contact.avatarColor)}" title="${escapeHtml(contact.name)}" role="img" aria-label="${escapeHtml(contact.name)}">${getAvatarContent(contact)}</span>
   `;
 }
 
@@ -188,7 +188,7 @@ function getSubtasksTemplate(subtask, taskID, subtaskIndex) {
             <input type="checkbox" id="${subtask.id}"
                   data-action="toggle-subtask" data-index="${subtaskIndex}" data-completed="${subtask.completed}" data-id="${taskID}"
                    ${checkIfSubtaskActive(subtask.completed)}>
-            ${subtask.title}
+            ${escapeHtml(subtask.title)}
         </label>
     </li>
   `;
@@ -204,13 +204,13 @@ function getSubtasksTemplate(subtask, taskID, subtaskIndex) {
 function getDialogAttachmentTemplate(attachment, index, taskId) {
   return `
     <li class="attachments__item">
-        <button class="attachments__open" type="button" data-action="open-viewer" data-id="${taskId}" data-index="${index}" aria-label="Open ${attachment.name}">
-            <img class="attachments__thumb" src="${attachment.base64}" alt="">
+        <button class="attachments__open" type="button" data-action="open-viewer" data-id="${taskId}" data-index="${index}" aria-label="Open ${escapeHtml(attachment.name)}">
+            <img class="attachments__thumb" src="${escapeHtml(attachment.base64)}" alt="">
         </button>
-        <a class="attachments__download" href="${attachment.base64}" download="${attachment.name}" aria-label="Download ${attachment.name}">
+        <a class="attachments__download" href="${escapeHtml(attachment.base64)}" download="${escapeHtml(attachment.name)}" aria-label="Download ${escapeHtml(attachment.name)}">
             <svg class="attachments__download-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z" fill="currentColor"/></svg>
         </a>
-        <span class="attachments__name">${attachment.name}</span>
+        <span class="attachments__name">${escapeHtml(attachment.name)}</span>
     </li>
   `;
 }
